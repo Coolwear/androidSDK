@@ -304,6 +304,22 @@ BluetoothHelper.getInstance().getSendBlueData().requestCounterSync();
 BluetoothHelper.getInstance().getSendBlueData().clearCounter();
 ```
 
+- 34.Find Device(查找设备)
+
+```
+BluetoothHelper.getInstance().getSendBlueData().sendFindDevice();
+```
+
+- 35.Sync personal information to the device(同步个人信息到设备)
+
+```java
+parameter: {"userSex":0,"userAge":18,"userHeight":170,"userWeight":50}
+userSex: 0: Male, 1: Female; userHeight is in (cm); userWeight is in (kg).
+BluetoothHelper.getInstance().getPersistent().setAppDeviceUserInfo(parameter.toString());
+```
+
+
+
 ##### 监听设备数据
 
 - Receive device data monitoring(接收设备数据监听)
