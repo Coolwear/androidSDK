@@ -98,6 +98,7 @@ public class BluetoothManager extends AndroidViewModel {
     public static MutableLiveData<Integer> takeLiveData = new MutableLiveData<>();
     public static MutableLiveData<Integer> LRDisplayLiveData = new MutableLiveData<>();
     public static MutableLiveData<Integer> counterLiveData = new MutableLiveData<>();
+    public static MutableLiveData<Integer> vibrationLevelLiveData = new MutableLiveData<>();
 
     public BluetoothManager(@NonNull Application application) {
         super(application);
@@ -405,10 +406,19 @@ public class BluetoothManager extends AndroidViewModel {
         //Receive counter data sent back by the device(接收设备回传计数器数据)
         k6AnalysiDevManager.addBleDataResultListener(K6_Action.RCVD.RCVD_K6_DATA_TYPE_COUNTER,
                 (K6BleDataResult<K6_DATA_TYPE_COUNTER>) data -> {
-                    Logger.e("SDK", "计数器数据 = " + data.getCounter_num());
                     counterLiveData.postValue(data.getCounter_num());
                     return false;
                 });
+
+
+        //Equipment vibration level  1: low, 2: medium, 3: high(设备震动档次)
+        k6AnalysiDevManager.addBleDataResultListener(K6_Action.RCVD.RCVD_K6_DATA_TYPE_VIBRATION_LEVEL, new K6BleDataResult<Integer>() {
+            @Override
+            public boolean bleDataResult(Integer integer) {
+                vibrationLevelLiveData.postValue(integer);
+                return false;
+            }
+        });
     }
 
     private synchronized void saveData(k6_DATA_TYPE_MOTION_DATA data) {

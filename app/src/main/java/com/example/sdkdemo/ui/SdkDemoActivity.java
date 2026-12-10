@@ -324,7 +324,6 @@ public class SdkDemoActivity extends AppCompatActivity {
         BluetoothManager.takeLiveData.observe(this, new Observer<Integer>() {
             @Override
             public void onChanged(Integer payload) {
-                //Receiving device gesture switch status: 0: indicates the device HID is off; greater than 0: indicates the device HID is on.
                 appendLog(R.string.ui_log_camera,
                         getString(payload == CEBC.OPENSTATUS.OPEN ? R.string.ui_enabled : R.string.ui_disabled));
             }
@@ -333,7 +332,6 @@ public class SdkDemoActivity extends AppCompatActivity {
         BluetoothManager.LRDisplayLiveData.observe(this, new Observer<Integer>() {
             @Override
             public void onChanged(Integer payload) {
-                //Receiving device gesture switch status: 0: indicates the device HID is off; greater than 0: indicates the device HID is on.
                 appendLog(R.string.ui_log_handedness,
                         getString(payload == 0 ? R.string.ui_left_hand : R.string.ui_right_hand));
             }
@@ -342,8 +340,14 @@ public class SdkDemoActivity extends AppCompatActivity {
         BluetoothManager.counterLiveData.observe(this, new Observer<Integer>() {
             @Override
             public void onChanged(Integer payload) {
-                //Receiving device gesture switch status: 0: indicates the device HID is off; greater than 0: indicates the device HID is on.
                 appendLog(R.string.ui_log_counter, payload);
+            }
+        });
+        //vibrationLevel
+        BluetoothManager.vibrationLevelLiveData.observe(this, new Observer<Integer>() {
+            @Override
+            public void onChanged(Integer payload) {
+                appendLog(R.string.ui_log_vibration_level, payload);
             }
         });
     }
@@ -434,6 +438,12 @@ public class SdkDemoActivity extends AppCompatActivity {
                 case 19:
                     unbindDevice();
                     finish();
+                    break;
+                case 20:
+                    sendFindDevice();
+                    break;
+                case 21:
+                    sendVibrationLevel(3);
                     break;
             }
             showReceivePage();
@@ -645,5 +655,14 @@ public class SdkDemoActivity extends AppCompatActivity {
     private void clearCounter() {
         appendSendLog(R.string.ui_action_counter_reset);
         BluetoothHelper.getInstance().getSendBlueData().clearCounter();
+    }
+    private void sendFindDevice() {
+        BluetoothHelper.getInstance().getSendBlueData().sendFindDevice();
+    }
+
+
+   /// 1: low, 2: medium, 3: high
+    private void sendVibrationLevel(int level) {
+        BluetoothHelper.getInstance().getSendBlueData().sendVibrationStrength(level);
     }
 }

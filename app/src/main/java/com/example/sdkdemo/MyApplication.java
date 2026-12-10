@@ -30,7 +30,7 @@ public class MyApplication extends Application {
         if (!isInit) {
             Logger.e("MyApplication", "onCreate_1");
             BluetoothHelper.getInstance().init();
-            BluetoothHelper.getInstance().initProxy(this);
+            BluetoothHelper.getInstance().initProxy(this,true);
         }
         isInit = true;
     }

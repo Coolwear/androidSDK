@@ -49,6 +49,8 @@
     <string name="ui_action_counter_get">获取计数器</string>
     <string name="ui_action_counter_reset">重置计数器</string>
     <string name="ui_action_unbind">解绑设备</string>
+    <string name="ui_action_find">查找设备</string>
+    <string name="ui_action_vibration_level">震动档次</string>
 
     <string name="ui_log_connected">%1$s — %2$s：已连接</string>
     <string name="ui_log_connecting">%1$s：正在连接…</string>
@@ -73,4 +75,5 @@
     <string name="ui_log_handedness">收到佩戴设置：%1$s</string>
     <string name="ui_log_counter">收到计数器：%1$d</string>
     <string name="ui_log_send">发送：%1$s</string>
+    <string name="ui_log_vibration_level">收到震动档次：%1$d</string>
 </resources>
